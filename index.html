@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron & Roam - Find Your Open Road</title>
+
+    <style>
+        /* reset - removes the default spacing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f0e9;
+            color: #252723;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #f2f0e9;
+            padding: 25px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #ba4e31;
+        }
+
+        nav a {
+            font-size: 13px;
+            font-weight: bold;
+            color: #55574f;
+            margin: 0 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ba4e31;
+        }
+
+        .header-link {
+            font-size: 13px;
+            font-weight: bold;
+            border-bottom: 1px solid #252723;
+            padding-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        .header-link:hover {
+            color: #ba4e31;
+        }
+
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 14px 26px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-light {
+            background-color: #f2f0e9;
+            color: #252723;
+        }
+
+        .btn-light:hover {
+            background-color: #ba4e31;
+            color: white;
+        }
+
+        .btn-dark {
+            background-color: #252723;
+            color: white;
+        }
+
+        .btn-dark:hover {
+            background-color: #ba4e31;
+        }
+
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 600px;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            background-color: #393a35;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.6;
+            animation: slowZoom 12s infinite alternate;   /* image zooms in very slowly */
+        }
+
+        .hero-content {
+            position: relative;      /* so the text stays on top of the image */
+            padding: 130px 12%;
+            max-width: 800px;
+            animation: fadeUp 1.2s;
+        }
+
+        .small-title {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #e0a28d;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 80px;
+            font-weight: normal;
+            line-height: 1.05;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 em {
+            color: #dda18d;
+        }
+
+        .hero p {
+            max-width: 350px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+            color: #e8e8e8;
+        }
+
+
+        /* ===== INTRO ===== */
+        .intro {
+            padding: 90px 10% 70px 10%;
+        }
+
+        .intro .small-title {
+            color: #ba4e31;
+        }
+
+        .intro-layout {
+            display: flex;
+            align-items: flex-end;
+            gap: 60px;
+        }
+
+        .intro h2 {
+            font-family: Georgia, serif;
+            font-size: 55px;
+            font-weight: normal;
+            line-height: 1.1;
+            width: 55%;
+        }
+
+        .intro h2 em {
+            color: #ba4e31;
+        }
+
+        .intro-layout p {
+            width: 40%;
+            color: #686a61;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .intro-line {
+            margin-top: 55px;
+            padding-top: 15px;
+            border-top: 1px solid #cfcdc5;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #7a7b73;
+        }
+
+
+        /* ===== COLLECTION (the 3 bikes) ===== */
+        .collection {
+            background-color: #e9e7df;
+            padding: 60px 10% 100px 10%;
+        }
+
+        .collection-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 45px;
+        }
+
+        .collection-top .small-title {
+            color: #ba4e31;
+        }
+
+        .collection h2 {
+            font-family: Georgia, serif;
+            font-size: 48px;
+            font-weight: normal;
+        }
+
+        .collection h2 em {
+            color: #ba4e31;
+        }
+
+        .collection-top p {
+            color: #77786f;
+            font-size: 13px;
+        }
+
+        .bikes {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .bike {
+            width: 33%;
+            animation: fadeUp 1s;
+        }
+
+        .bike-lower {
+            margin-top: 40px;       /* pushes the middle card down a bit */
+        }
+
+        .bike-photo {
+            display: block;
+            height: 380px;
+            overflow: hidden;
+            background-color: #c5bbae;
+        }
+
+        .bike-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%);
+            transition: 0.6s;
+        }
+
+        .bike-photo:hover img {
+            transform: scale(1.06);
+            filter: grayscale(0%);
+        }
+
+        .bike h4 {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #ba4e31;
+            margin: 18px 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .bike h3 {
+            font-family: Georgia, serif;
+            font-size: 26px;
+            font-weight: normal;
+        }
+
+        .bike p {
+            margin-top: 10px;
+            color: #71736a;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* ===== STORY ===== */
+        .story {
+            display: flex;
+            background-color: #202521;
+            color: #f4f1e9;
+        }
+
+        .story-image {
+            width: 50%;
+            height: 560px;
+            overflow: hidden;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .story-text {
+            width: 50%;
+            padding: 80px 8%;
+            align-self: center;
+        }
+
+        .story-text .small-title {
+            color: #d18b72;
+        }
+
+        .story-text h2 {
+            font-family: Georgia, serif;
+            font-size: 52px;
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 22px;
+        }
+
+        .story-text h2 em {
+            color: #d58d73;
+        }
+
+        .story-text p {
+            color: #b9b7b0;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 26px;
+            max-width: 400px;
+        }
+
+        .story-link {
+            border-bottom: 1px solid #aaa;
+            padding-bottom: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .story-link:hover {
+            color: #d58d73;
+        }
+
+        .signature {
+            margin-top: 50px;
+            color: #999;
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+
+
+        /* ===== JOURNAL ===== */
+        .journal {
+            padding: 80px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .journal .small-title {
+            color: #ba4e31;
+        }
+
+        .journal h2 {
+            font-family: Georgia, serif;
+            font-size: 46px;
+            font-weight: normal;
+            max-width: 600px;
+        }
+
+        .journal h2 em {
+            color: #ba4e31;
+        }
+
+        .journal p {
+            margin-top: 15px;
+            color: #74756d;
+            font-size: 13px;
+        }
+
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #e6e4dc;
+            border-top: 1px solid #cfcdc5;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #77786f;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .footer-note {
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #77786f;
+        }
+
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to   { transform: scale(1.1); }
+        }
+
+
+        /* ===== for small screens (phones) ===== */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .header-link {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .intro-layout,
+            .collection-top,
+            .bikes,
+            .story,
+            .journal,
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 25px;
+            }
+
+            .intro h2,
+            .intro-layout p,
+            .bike,
+            .story-image,
+            .story-text {
+                width: 100%;
+            }
+
+            .bike-lower {
+                margin-top: 0;
+            }
+
+            .intro-line {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- header -->
+    <header id="home">
+        <a class="logo" href="#home">IRON <span>&</span> ROAM</a>
+
+        <nav>
+            <a href="#collection">The rides</a>
+            <a href="#story">Our story</a>
+            <a href="#journal">Ride journal</a>
+        </nav>
+
+        <a class="header-link" href="#collection">Find your ride ↗</a>
+    </header>
+
+
+    <!-- hero section -->
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2200&q=88" alt="Classic motorcycle parked on a quiet road">
+
+        <div class="hero-content">
+            <p class="small-title">For the love of the long road</p>
+            <h1>Find your<br><em>open road.</em></h1>
+            <p>Good rides leave you with a little dust, a clear head, and a story worth telling.</p>
+            <a class="btn btn-light" href="#collection">Explore the rides ↘</a>
+        </div>
+    </section>
+
+
+    <!-- intro -->
+    <section class="intro">
+        <p class="small-title">A different kind of destination</p>
+
+        <div class="intro-layout">
+            <h2>The best part<br>is <em>getting there.</em></h2>
+            <p>Some bikes are made for a quick trip. Others make you wonder what's just beyond the next bend. We're here for the second kind: characterful machines, unhurried miles, and the people you meet along the way.</p>
+        </div>
+
+        <div class="intro-line">
+            <span>CLASSIC SPIRIT</span>
+            <span>MODERN ADVENTURE</span>
+            <span>YOUR OWN PACE</span>
+        </div>
+    </section>
+
+
+    <!-- the rides -->
+    <section class="collection" id="collection">
+        <div class="collection-top">
+            <div>
+                <p class="small-title">Pick your pace</p>
+                <h2>A ride for <em>every road.</em></h2>
+            </div>
+            <p>Three moods. One good reason to head out.</p>
+        </div>
+
+        <div class="bikes">
+
+            <div class="bike">
+                <a class="bike-photo" href="#story">
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=82" alt="Vintage-style motorcycle ready for a ride">
+                </a>
+                <h4>Easy does it</h4>
+                <h3>The Classic</h3>
+                <p>A timeless silhouette and a relaxed rhythm for the roads you know by heart.</p>
+            </div>
+
+            <div class="bike bike-lower">
+                <a class="bike-photo" href="#story">
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=82" alt="Motorcycle with a rugged, go-anywhere character">
+                </a>
+                <h4>Take the side road</h4>
+                <h3>The Scrambler</h3>
+                <p>A little more grit for gravel turns, back lanes, and plans that can change.</p>
+            </div>
+
+            <div class="bike">
+                <a class="bike-photo" href="#story">
+                    <img src="https://images.unsplash.com/photo-1558981852-426c6c22a060?auto=format&fit=crop&w=900&q=82" alt="Motorcycle on an adventurous open-road journey">
+                </a>
+                <h4>Keep going</h4>
+                <h3>The Trail</h3>
+                <p>For big skies, longer routes, and the freedom to see where the map ends.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- story -->
+    <section class="story" id="story">
+        <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1400&q=86" alt="A motorcycle waiting for the next stretch of open road">
+        </div>
+
+        <div class="story-text">
+            <p class="small-title">Miles make memories</p>
+            <h2>More than a<br>way to <em>get there.</em></h2>
+            <p>There's a certain joy in the steady thump of an engine and the changing view in your mirrors. It asks you to slow down, look around, and be part of the journey.</p>
+            <a class="story-link" href="#journal">Read our ride notes ↗</a>
+            <p class="signature">— Ride your own story.</p>
+        </div>
+    </section>
+
+
+    <!-- journal -->
+    <section class="journal" id="journal">
+        <div>
+            <p class="small-title">Notes from the road</p>
+            <h2>Keep a little <em>room for wonder.</em></h2>
+            <p>Take the slower road. Stop when the view asks. Come back with a tale.</p>
+        </div>
+
+        <a class="btn btn-dark" href="#home">Back to the top ↑</a>
+    </section>
+
+
+    <!-- footer -->
+    <footer>
+        <a class="logo" href="#home">IRON <span>&</span> ROAM</a>
+        <p>A student-made concept celebrating classic motorcycle culture.<br>Unofficial project; not affiliated with Royal Enfield.</p>
+        <span class="footer-note">MADE FOR THE LONG WAY HOME · 2026</span>
+    </footer>
+
+</body>
+</html>
